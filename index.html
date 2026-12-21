@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0f14">
+<meta name="theme-color" content="#212121">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6feb'/%3E%3Cpath d='M16 20h32v20H30l-9 7v-7h-5z' fill='white'/%3E%3C/svg%3E">
 <title>Chat de clase</title>
@@ -491,6 +491,232 @@ a { color: #6ea8fe; }
   .avatar { display: none; }
   .msg.user .meta { text-align: right; }
 }
+/* ================= Tema tipo ChatGPT ================= */
+:root {
+  --bg: #212121;
+  --bg-soft: #171717;
+  --panel: #2f2f2f;
+  --panel-2: #3a3a3a;
+  --border: #3a3a3a;
+  --border-2: #4b4b4b;
+  --text: #ececec;
+  --muted: #a3a3a3;
+  --accent: #ffffff;
+  --accent-2: #e5e5e5;
+  --user: #2f2f2f;
+  --bot: transparent;
+  --good: #4ade80;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --radius: 12px;
+}
+body { background: var(--bg); }
+.setup { background: var(--bg); }
+.setup-card { background: #1b1b1b; border-color: #303030; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+.primary-btn { background: #ececec; color: #111; box-shadow: none; }
+.primary-btn:hover { filter: none; background: #fff; }
+.primary-btn:disabled { opacity: .45; }
+.text-input { background: #212121; border-color: #3a3a3a; }
+.text-input:focus { border-color: #6b6b6b; box-shadow: 0 0 0 3px rgba(255,255,255,.06); }
+.ghost-btn { border-color: #3a3a3a; }
+.ghost-btn:hover { background: #2f2f2f; border-color: #4a4a4a; }
+.setup details { background: #212121; border-color: #303030; }
+.setup code { background: #2f2f2f; color: #e5e5e5; }
+.setup .small { color: #8a8a8a; }
+
+/* Barra lateral */
+.sidebar { width: 280px; background: #171717; border-right: 1px solid #262626; }
+.sidebar-head { padding: 14px 14px 6px; }
+.brand { font-size: 14.5px; }
+.brand .logo { width: 28px; height: 28px; border-radius: 8px; }
+.new-chat {
+  margin: 6px 8px 8px; padding: 10px 12px; border-radius: 10px;
+  background: transparent; border: 1px solid transparent;
+  font-size: 13.5px; color: #ececec;
+}
+.new-chat:hover { background: #212121; border-color: #303030; }
+.new-chat svg { color: #b4b4b4; }
+.search-wrap { position: relative; padding: 0 8px 8px; }
+.search-wrap > svg { position: absolute; left: 19px; top: 17px; transform: translateY(-50%); color: #8a8a8a; pointer-events: none; }
+.search-input {
+  width: 100%; background: #212121; border: 1px solid transparent;
+  border-radius: 10px; padding: 8px 30px 8px 34px;
+  font-size: 13px; color: var(--text); outline: 0;
+}
+.search-input::placeholder { color: #8a8a8a; }
+.search-input:focus { border-color: #3f3f3f; }
+.search-input::-webkit-search-cancel-button { display: none; }
+.search-clear {
+  position: absolute; right: 16px; top: 17px; transform: translateY(-50%);
+  width: 20px; height: 20px; border: 0; border-radius: 50%;
+  background: #3a3a3a; color: #d4d4d4; line-height: 1; font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+}
+.sidebar-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px 12px; }
+.proj-section { padding: 0; }
+.section-head { padding: 10px 10px 4px; font-size: 12px; text-transform: none; letter-spacing: 0; font-weight: 600; color: #8f8f8f; }
+.proj-list { max-height: none; overflow: visible; }
+.proj-row { border-radius: 9px; }
+.proj-main { padding: 8px 9px; border-radius: 9px; font-size: 13px; color: #ececec; }
+.proj-main:hover { background: #212121; }
+.proj-row.active { background: #2f2f2f; box-shadow: none; }
+.proj-row.active .proj-main:hover { background: transparent; }
+.proj-empty { font-size: 12px; color: #8a8a8a; }
+.filter-bar { padding: 2px 2px 6px; }
+.filter-chip { background: #2f2f2f; border-color: #414141; color: #e5e5e5; }
+.conv-list { flex: none; overflow: visible; padding: 0; }
+.conv-group-head { padding: 12px 10px 4px; font-size: 12px; font-weight: 600; color: #8f8f8f; }
+.conv-row { border-radius: 9px; }
+.conv-row.active { background: #2f2f2f; box-shadow: none; }
+.conv-main { padding: 9px 10px; border-radius: 9px; }
+.conv-main:hover { background: #212121; }
+.conv-row.active .conv-main:hover { background: transparent; }
+.conv-title { font-size: 13.5px; color: #ececec; }
+.conv-time { font-size: 11.5px; color: #8a8a8a; margin-top: 1px; }
+.conv-more { opacity: 0; transition: opacity .12s; color: #b4b4b4; }
+.conv-row:hover .conv-more, .conv-row.active .conv-more, .conv-row:focus-within .conv-more, .conv-more:focus-visible { opacity: 1; }
+.pin-ico { color: #e3b341; }
+.empty-list { font-size: 12.5px; color: #8a8a8a; }
+.sidebar-foot { padding: 10px 12px; border-top: 1px solid #262626; color: #8a8a8a; font-size: 11.5px; }
+.link-btn { color: #b4b4b4; }
+.link-btn:hover { background: #212121; color: #fff; }
+
+/* Zona principal */
+.main { background: #212121; position: relative; }
+.topbar { height: 54px; background: #212121; border-bottom: 1px solid #2a2a2a; backdrop-filter: none; }
+.topbar-title { font-size: 14px; font-weight: 600; color: #ececec; }
+.badge { background: #2f2f2f; border: 0; color: #c7c7c7; padding: 4px 10px; font-size: 11px; }
+.proj-badge { background: #2f2f2f; border: 0; color: #d4d4d4; }
+.icon-btn { color: #b4b4b4; }
+.icon-btn:hover { background: #2f2f2f; border-color: transparent; color: #fff; }
+.chat-scroll { padding: 26px 16px 12px; }
+.chat-inner { max-width: 768px; gap: 20px; }
+.welcome { max-width: 720px; padding: 54px 16px 26px; }
+.welcome .logo { width: 52px; height: 52px; border-radius: 15px; margin-bottom: 18px; }
+.welcome h2 { font-size: 30px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 10px; }
+.welcome p { color: #b4b4b4; font-size: 14.5px; max-width: 520px; }
+.welcome .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 24px; }
+.sug-chip {
+  text-align: left; border: 1px solid #3a3a3a; background: transparent;
+  color: #d4d4d4; font-size: 13px; padding: 11px 13px; border-radius: 12px;
+  transition: background .12s, border-color .12s;
+}
+.sug-chip:hover { background: #2a2a2a; border-color: #4a4a4a; color: #fff; }
+.loading-msg { color: #8a8a8a; }
+.msg { gap: 12px; }
+.msg.user { flex-direction: row; justify-content: flex-end; }
+.avatar { width: 28px; height: 28px; border-radius: 50%; font-size: 10.5px; margin-top: 2px; background: #2f2f2f; color: #d4d4d4; }
+.msg.bot .avatar { background: #2f2f2f; border: 1px solid #3a3a3a; color: #ececec; }
+.msg.user .avatar { display: none; }
+.bubble-wrap { max-width: min(78%, 640px); }
+.msg.bot .bubble-wrap { max-width: 100%; flex: 1; min-width: 0; }
+.meta { font-size: 11.5px; color: #8a8a8a; margin: 0 2px 4px; }
+.msg.user .meta { display: none; }
+.bubble { padding: 0; border-radius: 0; font-size: 15px; line-height: 1.7; }
+.msg.user .bubble { background: #2f2f2f; color: #ececec; border-radius: 20px; border-bottom-right-radius: 6px; padding: 10px 16px; }
+.msg.bot .bubble { background: transparent; border: 0; border-radius: 0; }
+.bubble pre { background: #0d0d0d; border-color: #333; }
+.bubble p { margin: 0 0 9px; }
+.bubble p:last-child { margin-bottom: 0; }
+.bubble ul { margin: 4px 0 9px; padding-left: 22px; }
+.bubble li { margin: 3px 0; }
+.msg.user .bubble pre { background: #1b1b1b; border-color: #444; color: #ececec; }
+.msg.user .bubble code { background: #1b1b1b; }
+.msg-actions { display: flex; gap: 2px; margin-top: 6px; flex-wrap: wrap; }
+.msg-act { display: inline-flex; align-items: center; gap: 5px; border: 0; background: transparent; color: #9a9a9a; font-size: 11.5px; padding: 5px 8px; border-radius: 8px; }
+.msg-act:hover { background: #2f2f2f; color: #ececec; }
+.msg-act svg { width: 13px; height: 13px; flex: none; }
+.code-block { margin: 10px 0; border: 1px solid #333; border-radius: 12px; overflow: hidden; background: #0d0d0d; }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 10px; background: #191919; border-bottom: 1px solid #2e2e2e; font-size: 11px; color: #9a9a9a; }
+.code-copy { border: 0; background: transparent; color: #b4b4b4; font-size: 11px; padding: 3px 6px; border-radius: 6px; }
+.code-copy:hover { background: #2f2f2f; color: #fff; }
+.code-block pre { margin: 0; border: 0; border-radius: 0; background: transparent; padding: 11px 13px; }
+.typing { color: #9a9a9a; }
+.typing .dots i { background: #8a8a8a; }
+.note { background: #2a2415; border-color: #4a3d1c; color: #f0c869; border-radius: 12px; padding: 10px 14px; font-size: 12.5px; }
+.note-actions { display: flex; gap: 8px; margin-top: 8px; justify-content: center; }
+.note-btn { border: 1px solid #5a4a1f; background: transparent; color: #f0c869; font-size: 12px; padding: 4px 9px; border-radius: 8px; }
+.note-btn:hover { background: #3a3018; }
+
+/* Composer */
+.composer-wrap { padding: 8px 16px 12px; background: linear-gradient(180deg, rgba(33,33,33,0), #212121 30%); }
+.composer { max-width: 768px; background: #2f2f2f; border: 1px solid #3d3d3d; border-radius: 24px; padding: 10px 12px 8px 14px; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+.composer:focus-within { border-color: #5a5a5a; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+.composer textarea { font-size: 15px; padding: 5px 2px; min-height: 26px; color: #ececec; }
+.composer textarea::placeholder { color: #9a9a9a; }
+.composer textarea:disabled { opacity: .6; }
+.composer-foot { margin-top: 6px; gap: 6px; }
+.composer-tools { gap: 2px; }
+.composer-actions { gap: 6px; }
+.tool-btn { color: #b4b4b4; font-size: 12.5px; font-weight: 500; padding: 6px 9px; border-radius: 10px; }
+.tool-btn:hover { background: #414141; color: #fff; border-color: transparent; }
+.mic-btn { width: 34px; height: 34px; border-radius: 50%; }
+.mic-btn:hover { background: #414141; border-color: transparent; }
+.send-btn { width: 34px; height: 34px; padding: 0; border-radius: 50%; background: #ececec; color: #111; display: inline-flex; align-items: center; justify-content: center; box-shadow: none; }
+.send-btn:hover { background: #fff; filter: none; }
+.send-btn:disabled { opacity: .35; background: #ececec; color: #111; }
+.send-btn svg { width: 17px; height: 17px; }
+.status { max-width: 768px; font-size: 12px; color: #8a8a8a; }
+.attach-bar { gap: 6px; }
+.att-chip { background: #212121; border-color: #3a3a3a; color: #d4d4d4; border-radius: 10px; }
+.att-chip .rm:hover { background: #3a3a3a; }
+.att-file { background: #212121; border-color: #3a3a3a; }
+.att-file:hover { background: #2a2a2a; }
+.att-img { border-color: #3a3a3a; background: #191919; }
+.overlay { background: rgba(0,0,0,.6); }
+.scroll-down {
+  position: absolute; left: 50%; bottom: 138px; transform: translateX(-50%);
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid #4a4a4a; background: #2f2f2f; color: #ececec;
+  z-index: 5; box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  display: flex; align-items: center; justify-content: center;
+}
+.scroll-down:hover { background: #3a3a3a; }
+
+/* Menús y modales */
+.pop-menu { background: #2f2f2f; border-color: #444; border-radius: 12px; box-shadow: 0 18px 50px rgba(0,0,0,.6); }
+.menu-item { font-size: 13px; padding: 9px 10px; }
+.menu-item:hover { background: #414141; }
+.menu-item.danger { color: #f87171; }
+.menu-item.danger .mi-ico { color: #f87171; }
+.menu-note { color: #9a9a9a; }
+.menu-sep { background: #3d3d3d; }
+.modal { background: rgba(0,0,0,.68); }
+.modal-card { background: #2f2f2f; border-color: #474747; border-radius: 16px; }
+.modal-body { font-size: 14px; }
+.modal-list button { background: #212121; border-color: #3a3a3a; }
+.modal-list button:hover { background: #383838; border-color: #4a4a4a; }
+.ghost-btn.danger { color: #f87171; border-color: #5b2c2c; background: rgba(248,113,113,.07); }
+.ghost-btn.danger:hover { background: rgba(248,113,113,.14); border-color: #7a3a3a; }
+
+@media (max-width: 880px) {
+  .sidebar { width: 300px; }
+  .menu-btn { display: inline-flex; }
+  .badge { display: inline-flex; }
+  .cloud-badge { display: none !important; }
+  .chat-scroll { padding: 18px 12px 8px; }
+  .bubble-wrap { max-width: 88%; }
+  .msg.bot .bubble-wrap { max-width: 100%; }
+  .composer-wrap { padding: 8px 10px 10px; }
+  .tool-btn .lbl { display: none; }
+  .tool-btn { padding: 7px; }
+  .send-btn { width: 36px; height: 36px; }
+  .welcome { padding-top: 32px; }
+  .welcome h2 { font-size: 25px; }
+  .welcome .chips { grid-template-columns: 1fr; }
+  .conv-more { opacity: 1; }
+  .att-img { width: 122px; height: 92px; }
+  .scroll-down { bottom: 126px; }
+}
+@media (max-width: 520px) {
+  .topbar-title { font-size: 13.5px; }
+  .model-badge { display: none !important; }
+  .welcome .chips { gap: 7px; }
+}
+@media (max-width: 380px) {
+  .bubble-wrap { max-width: 92%; }
+  .msg.user .meta { display: none; }
+}
 </style>
 </head>
 <body>
@@ -553,23 +779,27 @@ a { color: #6ea8fe; }
       </div>
     </div>
     <button id="newChatBtn" class="new-chat" type="button">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
       Nueva conversación
     </button>
-
-    <div class="proj-section">
-      <div class="section-head">
-        <span>Proyectos</span>
-        <button id="newProjectBtn" class="section-add" type="button" aria-label="Nuevo proyecto" title="Nuevo proyecto">+</button>
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" class="search-input" type="search" placeholder="Buscar conversaciones" autocomplete="off" spellcheck="false" aria-label="Buscar conversaciones">
+      <button id="searchClear" class="search-clear hidden" type="button" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">×</button>
+    </div>
+    <div class="sidebar-scroll">
+      <div class="proj-section">
+        <div class="section-head">
+          <span>Proyectos</span>
+          <button id="newProjectBtn" class="section-add" type="button" aria-label="Nuevo proyecto" title="Nuevo proyecto">+</button>
+        </div>
+        <div id="projectList" class="proj-list"></div>
       </div>
-      <div id="projectList" class="proj-list"></div>
+      <div id="filterBar" class="filter-bar hidden">
+        <span class="filter-chip"><span id="filterName"></span><button id="filterClear" type="button" aria-label="Quitar filtro" title="Quitar filtro">×</button></span>
+      </div>
+      <div id="convList" class="conv-list"></div>
     </div>
-
-    <div class="section-head" style="padding-left:14px"><span>Conversaciones</span></div>
-    <div id="filterBar" class="filter-bar hidden">
-      <span class="filter-chip"><span id="filterName"></span><button id="filterClear" type="button" aria-label="Quitar filtro" title="Quitar filtro">×</button></span>
-    </div>
-    <div id="convList" class="conv-list"></div>
 
     <div class="sidebar-foot">
       <span id="whoami" class="who"></span>
@@ -584,11 +814,12 @@ a { color: #6ea8fe; }
       </button>
       <div id="topTitle" class="topbar-title">Nueva conversación</div>
       <span id="projectBadge" class="badge proj-badge hidden"></span>
-      <span id="modelBadge" class="badge" title="Modelo de IA seleccionado">Auto</span>
-      <span class="badge" title="Responde una IA en la nube a través de GitHub Actions; el PC puede estar apagado">IA en la nube</span>
+      <span id="modelBadge" class="badge model-badge" title="Modelo de IA seleccionado">Auto</span>
+      <span class="badge cloud-badge" title="Responde una IA en la nube a través de GitHub Actions; el PC puede estar apagado">IA en la nube</span>
       <button id="refreshBtn" class="icon-btn" type="button" aria-label="Actualizar conversación" title="Actualizar">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg>
       </button>
+      <button id="convMoreBtn" class="icon-btn" type="button" aria-label="Opciones de la conversación" title="Opciones de la conversación" disabled>⋯</button>
       <button id="settingsBtn" class="icon-btn" type="button" aria-label="Ajustes" title="Ajustes">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
       </button>
@@ -597,6 +828,9 @@ a { color: #6ea8fe; }
     <div id="chatScroll" class="chat-scroll">
       <div id="chatInner" class="chat-inner"></div>
     </div>
+    <button id="scrollDownBtn" class="scroll-down hidden" type="button" aria-label="Ir al final" title="Ir al final">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg>
+    </button>
 
     <div class="composer-wrap">
       <div class="composer">
@@ -621,9 +855,9 @@ a { color: #6ea8fe; }
             <button id="micBtn" class="icon-btn mic-btn" type="button" aria-label="Dictar por voz" title="Dictar por voz">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/></svg>
             </button>
-            <button id="sendBtn" class="send-btn" type="button" disabled>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
-              <span>Enviar</span>
+            <button id="sendBtn" class="send-btn" type="button" disabled aria-label="Enviar mensaje" title="Enviar (Enter)">
+              <svg class="ico-send" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+              <svg class="ico-stop hidden" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
             </button>
           </div>
         </div>
@@ -660,7 +894,6 @@ a { color: #6ea8fe; }
   var LS_MODEL = 'chatClase.model.v1';
   var TITLE_PREFIX = 'Chat: ';
   var PROJ_PREFIX = 'Proyecto: ';
-  var POLL_MS = 2500;
   var WAIT_LIMIT_MS = 300000;
   var MAX_FILE = 8 * 1024 * 1024;
   var MAX_FILES = 6;
@@ -681,10 +914,12 @@ a { color: #6ea8fe; }
     setupMsg: $('setupMsg'), advanced: $('advanced'),
     sidebar: $('sidebar'), overlay: $('overlay'), menuBtn: $('menuBtn'),
     newChatBtn: $('newChatBtn'), newProjectBtn: $('newProjectBtn'),
+    searchInput: $('searchInput'), searchClear: $('searchClear'),
     projectList: $('projectList'), filterBar: $('filterBar'), filterName: $('filterName'), filterClear: $('filterClear'),
     convList: $('convList'), whoami: $('whoami'),
     footSettingsBtn: $('footSettingsBtn'), settingsBtn: $('settingsBtn'),
     topTitle: $('topTitle'), projectBadge: $('projectBadge'), modelBadge: $('modelBadge'), refreshBtn: $('refreshBtn'),
+    convMoreBtn: $('convMoreBtn'), scrollDownBtn: $('scrollDownBtn'),
     chatScroll: $('chatScroll'), chatInner: $('chatInner'),
     attachBar: $('attachBar'), input: $('input'), addBtn: $('addBtn'), modelsBtn: $('modelsBtn'),
     createBtn: $('createBtn'), micBtn: $('micBtn'), sendBtn: $('sendBtn'), status: $('status'),
@@ -700,10 +935,13 @@ a { color: #6ea8fe; }
   var current = null;
   var pending = false;
   var sending = false;
-  var baselineBot = 0;
+  var awaitAfterId = 0;
   var pollTimer = 0;
   var waitDeadline = 0;
+  var waitStartedAt = 0;
+  var pollFailures = 0;
   var timedOut = false;
+  var searchQuery = '';
 
   var pendingFiles = [];
   var pendingLinks = [];
@@ -1000,6 +1238,7 @@ a { color: #6ea8fe; }
     clearPoll();
     pending = false; sending = false; current = null; timedOut = false;
     projectFilter = null; composeProject = null; currentProject = null;
+    searchQuery = ''; if (els.searchInput) els.searchInput.value = '';
     showApp();
     els.whoami.textContent = cfg.owner + '/' + cfg.repo;
     setStatus('', 'info');
@@ -1027,13 +1266,37 @@ a { color: #6ea8fe; }
   }
 
   /* ---------------- Barra lateral ---------------- */
+  function normalizeText(s) {
+    s = String(s == null ? '' : s);
+    if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return s.toLowerCase();
+  }
+
+  function dayGroup(iso) {
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return 'Anteriores';
+    var now = new Date();
+    var start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var day = 86400000;
+    if (t >= start) return 'Hoy';
+    if (t >= start - day) return 'Ayer';
+    if (t >= start - 7 * day) return 'Últimos 7 días';
+    if (t >= start - 30 * day) return 'Últimos 30 días';
+    return 'Anteriores';
+  }
+
   function renderSidebar() {
     renderProjects();
     els.filterBar.classList.toggle('hidden', !projectFilter);
     if (projectFilter) els.filterName.textContent = 'Proyecto: ' + projectFilter;
+    els.searchClear.classList.toggle('hidden', !searchQuery);
     els.convList.textContent = '';
+    var q = normalizeText(searchQuery).trim();
     var list = issues.slice();
     if (projectFilter) list = list.filter(function (it) { return (it._project || '') === projectFilter; });
+    if (q) list = list.filter(function (it) {
+      return normalizeText(stripPrefix(it.title)).indexOf(q) >= 0 || normalizeText(it._project || '').indexOf(q) >= 0;
+    });
     list.sort(function (a, b) {
       var pa = pins[String(a.number)] ? 1 : 0;
       var pb = pins[String(b.number)] ? 1 : 0;
@@ -1043,21 +1306,32 @@ a { color: #6ea8fe; }
     if (!list.length) {
       var empty = document.createElement('div');
       empty.className = 'empty-list';
-      empty.textContent = projectFilter
-        ? 'Este proyecto aún no tiene conversaciones. Escribe abajo para empezar una.'
-        : 'Aún no hay conversaciones. Escribe abajo para empezar una.';
+      if (q) empty.textContent = 'No hay conversaciones que coincidan con «' + searchQuery + '».';
+      else if (projectFilter) empty.textContent = 'Este proyecto aún no tiene conversaciones. Escribe abajo para empezar una.';
+      else empty.textContent = 'Aún no hay conversaciones. Escribe abajo para empezar una.';
       els.convList.appendChild(empty);
       return;
     }
+    var lastGroup = '';
     list.forEach(function (it) {
+      var pinned = !!pins[String(it.number)];
+      var group = pinned ? 'Fijadas' : dayGroup(it.updated_at || it.created_at);
+      if (group !== lastGroup) {
+        var head = document.createElement('div');
+        head.className = 'conv-group-head';
+        head.textContent = group;
+        els.convList.appendChild(head);
+        lastGroup = group;
+      }
       var row = document.createElement('div');
       row.className = 'conv-row' + (current && current.number === it.number ? ' active' : '');
       var main = document.createElement('button');
       main.type = 'button';
       main.className = 'conv-main';
+      main.title = stripPrefix(it.title) || 'Conversación';
       var t = document.createElement('div');
       t.className = 'conv-title';
-      if (pins[String(it.number)]) {
+      if (pinned) {
         var pin = document.createElement('span');
         pin.className = 'pin-ico';
         pin.textContent = '★';
@@ -1065,14 +1339,15 @@ a { color: #6ea8fe; }
         t.appendChild(pin);
       }
       t.appendChild(document.createTextNode(stripPrefix(it.title) || 'Conversación'));
-      var s = document.createElement('div');
-      s.className = 'conv-time';
-      var meta = relTime(it.updated_at || it.created_at);
-      if (it._project && !projectFilter) meta += ' · ' + it._project;
-      s.textContent = meta;
-      main.appendChild(t); main.appendChild(s);
+      main.appendChild(t);
+      if (it._project && !projectFilter) {
+        var s = document.createElement('div');
+        s.className = 'conv-time';
+        s.textContent = it._project;
+        main.appendChild(s);
+      }
       main.addEventListener('click', function () {
-        if (current && current.number === it.number && !pending) { closeSidebar(); return; }
+        if (current && current.number === it.number) { closeSidebar(); return; }
         openIssue(it.number);
       });
       var more = document.createElement('button');
@@ -1165,7 +1440,26 @@ a { color: #6ea8fe; }
     if (it._project) {
       items.push({ icon: '×', label: 'Quitar del proyecto', onClick: function () { setConversationProject(it, ''); } });
     }
+    items.push({ sep: true });
+    items.push({ icon: '✕', label: 'Eliminar conversación', danger: true, onClick: function () { deleteConversation(it); } });
     showMenu(anchor, items);
+  }
+
+  function openCurrentMenu(anchor) {
+    if (!current) return;
+    var item = null;
+    for (var i = 0; i < issues.length; i++) if (issues[i].number === current.number) item = issues[i];
+    if (!item) {
+      item = {
+        number: current.number, title: current.title, body: current.body,
+        created_at: current.created_at, updated_at: current.updated_at,
+        _project: currentProject || ''
+      };
+    } else {
+      item._project = currentProject || item._project || '';
+      item.title = current.title || item.title;
+    }
+    openConversationMenu(item, anchor);
   }
 
   async function renameConversation(it) {
@@ -1195,6 +1489,138 @@ a { color: #6ea8fe; }
     savePins();
     renderSidebar();
     setStatus(pins[key] ? 'Conversación fijada arriba.' : 'Conversación desfijada.', 'ok');
+  }
+
+  function deleteRepoFile(path) {
+    return gh(repoPath('/contents/' + encodePath(path))).then(function (meta) {
+      if (!meta || Array.isArray(meta) || !meta.sha) return false;
+      return gh(repoPath('/contents/' + encodePath(path)), {
+        method: 'DELETE',
+        body: JSON.stringify({ message: 'Eliminar adjunto de una conversación borrada', sha: meta.sha })
+      }).then(function () { delete fileCache[path]; return true; });
+    });
+  }
+
+  function confirmDialog(title, message, confirmLabel) {
+    return new Promise(function (resolve) {
+      var p = document.createElement('p');
+      p.style.margin = '4px 0 10px';
+      p.style.lineHeight = '1.55';
+      p.textContent = message;
+      var done = false;
+      function finish(v) {
+        if (done) return;
+        done = true;
+        closeModal();
+        resolve(v);
+      }
+      openModal({
+        title: title,
+        bodyNode: p,
+        onClose: function () { if (!done) { done = true; resolve(false); } },
+        actions: [
+          { label: 'Cancelar', kind: 'ghost', onClick: function () { finish(false); } },
+          { label: confirmLabel || 'Eliminar', kind: 'danger', onClick: function () { finish(true); } }
+        ]
+      });
+    });
+  }
+
+  async function deleteConversation(it) {
+    if (!it || !it.number) return;
+    if (sending || pending) {
+      setStatus(sending ? 'Espera a que termine el envío antes de eliminar.' : 'Espera a que termine la respuesta (o pulsa el botón de detener) antes de eliminar.', 'warn');
+      return;
+    }
+    var title = stripPrefix(it.title) || 'esta conversación';
+    var ok = await confirmDialog(
+      'Eliminar conversación',
+      '¿Seguro que quieres eliminar «' + title + '»? Se borrarán el historial y los archivos adjuntos. Esta acción no se puede deshacer.',
+      'Eliminar'
+    );
+    if (!ok) return;
+    var n = it.number;
+    setStatus('Eliminando conversación…', 'info');
+    var body = '';
+    var comments = [];
+    if (current && current.number === n) {
+      body = current.body || '';
+      comments = (current.comments || []).slice();
+    } else {
+      try {
+        var res = await Promise.all([
+          gh(repoPath('/issues/' + n)),
+          gh(repoPath('/issues/' + n + '/comments?per_page=100'))
+        ]);
+        body = (res[0] && res[0].body) || '';
+        comments = Array.isArray(res[1]) ? res[1] : [];
+      } catch (e) {
+        if (e && e.status === 401) { handleAuthError(); return; }
+        setStatus('No se pudo leer la conversación para eliminarla: ' + friendly(e), 'err');
+        return;
+      }
+    }
+    var paths = [];
+    function addPaths(files) {
+      (files || []).forEach(function (f) { if (f.path && paths.indexOf(f.path) === -1) paths.push(f.path); });
+    }
+    addPaths(parseMsg(body).files);
+    comments.forEach(function (c) { addPaths(parseMsg(c.body || '').files); });
+
+    if (current && current.number === n) {
+      clearPoll();
+      pending = false; timedOut = false;
+    }
+
+    var fullyDeleted = false;
+    try {
+      await gh(repoPath('/issues/' + n), { method: 'DELETE' });
+      fullyDeleted = true;
+    } catch (e) {
+      if (e && e.status === 401) { handleAuthError(); return; }
+      /* GitHub no permite borrar issues por API: se vacían los comentarios y se cierra el issue. */
+      var cFail = 0;
+      for (var i = 0; i < comments.length; i++) {
+        try {
+          await gh(repoPath('/issues/comments/' + comments[i].id), { method: 'DELETE' });
+        } catch (e2) {
+          if (e2 && e2.status === 401) { handleAuthError(); return; }
+          if (!(e2 && e2.status === 404)) cFail++;
+        }
+      }
+      try {
+        await gh(repoPath('/issues/' + n), {
+          method: 'PATCH',
+          body: JSON.stringify({ state: 'closed', title: TITLE_PREFIX + '(eliminada) #' + n, body: '<!--chatclase:start-->' })
+        });
+      } catch (e3) {
+        if (e3 && e3.status === 401) { handleAuthError(); return; }
+        setStatus('No se pudo eliminar la conversación: ' + friendly(e3), 'err');
+        return;
+      }
+      if (cFail) setStatus('Conversación cerrada y vaciada; ' + cFail + ' comentario(s) no se pudieron borrar.', 'warn');
+    }
+
+    var fileFailures = 0;
+    for (var j = 0; j < paths.length; j++) {
+      try { await deleteRepoFile(paths[j]); }
+      catch (e4) {
+        if (e4 && e4.status === 401) break;
+        if (!(e4 && e4.status === 404)) fileFailures++;
+      }
+    }
+
+    delete pins[String(n)];
+    savePins();
+    issues = issues.filter(function (x) { return x.number !== n; });
+    if (current && current.number === n) {
+      startNewChat();
+    } else {
+      renderSidebar();
+    }
+    loadWorkspace().catch(function () {});
+    if (fileFailures) setStatus('Conversación eliminada, pero ' + fileFailures + ' adjunto(s) no se pudieron borrar.', 'warn');
+    else setStatus('Conversación eliminada.', 'ok');
   }
 
   async function setConversationProject(it, name) {
@@ -1315,6 +1741,21 @@ a { color: #6ea8fe; }
   }
 
   /* ---------------- Chat ---------------- */
+  function updateScrollDown() {
+    var sc = els.chatScroll;
+    if (!sc || !els.scrollDownBtn) return;
+    var far = sc.scrollHeight - sc.scrollTop - sc.clientHeight > 260;
+    els.scrollDownBtn.classList.toggle('hidden', !far);
+  }
+
+  function scrollToBottom(smooth) {
+    var sc = els.chatScroll;
+    if (!sc) return;
+    try { sc.scrollTo({ top: sc.scrollHeight, behavior: smooth ? 'smooth' : 'auto' }); }
+    catch (e) { sc.scrollTop = sc.scrollHeight; }
+    updateScrollDown();
+  }
+
   function updateTopBadges() {
     var pname = current ? currentProject : composeProject;
     if (pname) {
@@ -1340,16 +1781,35 @@ a { color: #6ea8fe; }
         '<div class="logo" aria-hidden="true">' +
           '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7A2.5 2.5 0 0 1 16.5 16H11l-4.2 3.2A.6.6 0 0 1 6 18.7V16H7.5A2.5 2.5 0 0 1 5 13.5v-7Z" fill="#fff"/></svg>' +
         '</div>' +
-        '<h2>¿En qué te ayudo?</h2>' +
-        '<p>Escribe abajo y la IA responderá desde la nube. Tu PC puede estar apagado; solo necesitas este Chromebook y GitHub.</p>' +
-        '<p>Puedes añadir imágenes, documentos o enlaces con <strong>+ Añadir</strong>, dictar con el micrófono o crear un PDF con <strong>Crear</strong>.</p>' +
-        '<div class="chips"><span class="chip">Explica un ejercicio</span><span class="chip">Resume un PDF</span><span class="chip">Analiza un enlace</span><span class="chip">Practica inglés</span></div>';
+        '<h2>¿En qué te ayudo hoy?</h2>' +
+        '<p>Pregunta lo que necesites: la IA responde desde la nube y tu PC puede estar apagado.</p>' +
+        '<p>Añade imágenes, PDF o enlaces con <strong>+ Añadir</strong>, dicta con el micrófono o crea un PDF con <strong>Crear</strong>.</p>';
+      var chips = document.createElement('div');
+      chips.className = 'chips';
+      [
+        'Explícame un ejercicio paso a paso',
+        'Resume un PDF o unos apuntes',
+        'Analiza un enlace o un vídeo',
+        'Practica inglés conmigo'
+      ].forEach(function (txt) {
+        var sb = document.createElement('button');
+        sb.type = 'button';
+        sb.className = 'sug-chip';
+        sb.textContent = txt;
+        sb.addEventListener('click', function () {
+          els.input.value = txt + ' ';
+          autosize(); updateComposer(); focusInput();
+        });
+        chips.appendChild(sb);
+      });
+      w.appendChild(chips);
       if (composeProject) {
         var pp = document.createElement('p');
         pp.textContent = 'Proyecto activo: ' + composeProject + '. La memoria del proyecto se compartirá con la IA.';
         w.appendChild(pp);
       }
       inner.appendChild(w);
+      updateScrollDown();
       return;
     }
     if (current.loading) {
@@ -1389,7 +1849,7 @@ a { color: #6ea8fe; }
       var wrap = document.createElement('div'); wrap.className = 'bubble-wrap';
       var meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = 'Gemini · pensando';
       var bubble = document.createElement('div'); bubble.className = 'bubble';
-      bubble.innerHTML = '<div class="typing"><span class="dots"><i></i><i></i><i></i></span><span>Esperando respuesta de la nube…</span></div>';
+      bubble.innerHTML = '<div class="typing"><span class="dots"><i></i><i></i><i></i></span><span>Pensando…</span></div>';
       wrap.appendChild(meta); wrap.appendChild(bubble);
       row.appendChild(av); row.appendChild(wrap);
       inner.appendChild(row);
@@ -1398,36 +1858,136 @@ a { color: #6ea8fe; }
     if (timedOut) {
       var note = document.createElement('div');
       note.className = 'note';
-      note.textContent = 'No llegó respuesta en 5 minutos. Puede que falte el secreto GEMINI_API_KEY en el repositorio backend o que la cuota esté agotada. Pulsa el botón ↻ (arriba) para comprobar si ya llegó.';
+      var nt = document.createElement('div');
+      nt.textContent = 'No llegó respuesta en 5 minutos. Puede que falte el secreto GEMINI_API_KEY en el repositorio backend o que la cuota esté agotada. Puedes comprobarlo otra vez; la respuesta llegará al chat aunque se tarde.';
+      note.appendChild(nt);
+      var na = document.createElement('div');
+      na.className = 'note-actions';
+      var nb = document.createElement('button');
+      nb.type = 'button'; nb.className = 'note-btn'; nb.textContent = 'Comprobar ahora';
+      nb.addEventListener('click', manualRefresh);
+      na.appendChild(nb);
+      note.appendChild(na);
       inner.appendChild(note);
     }
 
     els.chatScroll.scrollTop = els.chatScroll.scrollHeight;
+    updateScrollDown();
   }
 
+  function msgAction(label, iconHtml, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'msg-act';
+    b.innerHTML = iconHtml + '<span></span>';
+    b.querySelector('span').textContent = label;
+    b.title = label === 'Copiar' ? 'Copiar respuesta' : 'Crear un PDF con esta respuesta';
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  var ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  var ICON_PDF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
+
   function buildMessage(role, text, iso, files) {
+    var isUser = role !== 'assistant';
     var row = document.createElement('div');
-    row.className = 'msg ' + (role === 'assistant' ? 'bot' : 'user');
+    row.className = 'msg ' + (isUser ? 'user' : 'bot');
     var av = document.createElement('div');
     av.className = 'avatar';
-    av.textContent = role === 'assistant' ? 'IA' : 'Tú';
+    av.textContent = isUser ? 'Tú' : 'IA';
     var wrap = document.createElement('div');
     wrap.className = 'bubble-wrap';
     var meta = document.createElement('div');
     meta.className = 'meta';
     var t = clockTime(iso);
-    meta.textContent = (role === 'assistant' ? 'Gemini' : 'Tú') + (t ? ' · ' + t : '');
+    meta.textContent = (isUser ? 'Tú' : 'IA') + (t ? ' · ' + t : '');
     var bubble = document.createElement('div');
     bubble.className = 'bubble';
     if (text) {
       var bodyDiv = document.createElement('div');
       bodyDiv.innerHTML = renderMarkdown(text);
+      enhanceCodeBlocks(bodyDiv);
       bubble.appendChild(bodyDiv);
     }
     if (files && files.length) bubble.appendChild(renderAttachments(files));
     wrap.appendChild(meta); wrap.appendChild(bubble);
+    if (!isUser && text) {
+      var acts = document.createElement('div');
+      acts.className = 'msg-actions';
+      var copyBtn = msgAction('Copiar', ICON_COPY, function () { copyText(text, copyBtn); });
+      acts.appendChild(copyBtn);
+      acts.appendChild(msgAction('PDF', ICON_PDF, function () {
+        createPdfFromText(current ? (stripPrefix(current.title) || 'Chat de clase') : 'Chat de clase', text);
+      }));
+      wrap.appendChild(acts);
+    }
     row.appendChild(av); row.appendChild(wrap);
     return row;
+  }
+
+  function enhanceCodeBlocks(container) {
+    var pres = container.querySelectorAll('pre');
+    for (var i = 0; i < pres.length; i++) {
+      (function (pre) {
+        var wrap = document.createElement('div');
+        wrap.className = 'code-block';
+        var head = document.createElement('div');
+        head.className = 'code-head';
+        var lbl = document.createElement('span');
+        lbl.textContent = pre.getAttribute('data-lang') || 'Código';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy';
+        btn.textContent = 'Copiar';
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          copyToClipboard(pre.textContent || '').then(function (ok) {
+            btn.textContent = ok ? 'Copiado' : 'Error';
+            if (ok) setStatus('Código copiado.', 'ok');
+            setTimeout(function () { btn.textContent = 'Copiar'; }, 1600);
+          });
+        });
+        head.appendChild(lbl); head.appendChild(btn);
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(head); wrap.appendChild(pre);
+      })(pres[i]);
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function copyText(text, btn) {
+    if (!text) { setStatus('No hay texto que copiar.', 'warn'); return; }
+    copyToClipboard(text).then(function (ok) {
+      if (!ok) { setStatus('No se pudo copiar en este navegador.', 'err'); return; }
+      setStatus('Copiado al portapapeles.', 'ok');
+      if (btn) {
+        var span = btn.querySelector('span');
+        if (span) {
+          span.textContent = 'Copiado';
+          setTimeout(function () { if (span) span.textContent = 'Copiar'; }, 1600);
+        }
+      }
+    });
   }
 
   /* ---------------- Adjuntos privados ---------------- */
@@ -1554,18 +2114,50 @@ a { color: #6ea8fe; }
     var s = String(src).replace(/\r\n?/g, '\n');
     var blocks = [];
     s = s.replace(/```([^\n`]*)\n?([\s\S]*?)```/g, function (m, lang, code) {
-      blocks.push(code.replace(/\n$/, ''));
+      blocks.push({ lang: String(lang || '').trim().slice(0, 24), code: code.replace(/\n$/, '') });
       return '\u0000CB' + (blocks.length - 1) + '\u0000';
     });
-    s = escapeHtml(s);
-    s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
-    s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
-    s = s.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-    s = s.replace(/\n/g, '<br>');
-    s = s.replace(/\u0000CB(\d+)\u0000/g, function (m, i) {
-      return '<pre><code>' + escapeHtml(blocks[Number(i)]) + '</code></pre>';
+    function codeHtml(i) {
+      var b = blocks[Number(i)] || { lang: '', code: '' };
+      return '<pre' + (b.lang ? ' data-lang="' + escapeHtml(b.lang) + '"' : '') + '><code>' + escapeHtml(b.code) + '</code></pre>';
+    }
+    function fmt(line) {
+      line = escapeHtml(line);
+      line = line.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+      line = line.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+      line = line.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      line = line.replace(/\u0000CB(\d+)\u0000/g, function (m, i) { return codeHtml(i); });
+      return line;
+    }
+    var lines = s.split('\n');
+    var out = [];
+    var para = [];
+    var listItems = [];
+    function flushPara() {
+      if (!para.length) return;
+      out.push('<p>' + para.map(fmt).join('<br>') + '</p>');
+      para = [];
+    }
+    function flushList() {
+      if (!listItems.length) return;
+      out.push('<ul>' + listItems.map(function (li) { return '<li>' + fmt(li) + '</li>'; }).join('') + '</ul>');
+      listItems = [];
+    }
+    lines.forEach(function (line) {
+      var cb = line.match(/^\u0000CB(\d+)\u0000$/);
+      if (cb) {
+        flushPara(); flushList();
+        out.push(codeHtml(cb[1]));
+        return;
+      }
+      if (!line.trim()) { flushPara(); flushList(); return; }
+      var lm = line.match(/^\s*[-*•]\s+(.+)$/);
+      if (lm) { flushPara(); listItems.push(lm[1]); return; }
+      flushList();
+      para.push(line);
     });
-    return s;
+    flushPara(); flushList();
+    return out.join('');
   }
 
   /* ---------------- Envio y espera ---------------- */
@@ -1589,31 +2181,48 @@ a { color: #6ea8fe; }
 
   function updateComposer() {
     var busy = pending || sending;
-    els.input.disabled = busy;
-    els.input.placeholder = pending ? 'Esperando respuesta…' : (sending ? 'Enviando…' : 'Escribe un mensaje…');
-    els.sendBtn.disabled = busy || (!els.input.value.trim() && !pendingFiles.length && !pendingLinks.length);
+    els.input.disabled = sending;
+    els.input.placeholder = sending ? 'Enviando…' : 'Escribe un mensaje…';
+    var hasDraft = !!els.input.value.trim() || pendingFiles.length > 0 || pendingLinks.length > 0;
+    els.sendBtn.disabled = sending || (!pending && !hasDraft);
     els.refreshBtn.disabled = !current || sending;
+    els.convMoreBtn.disabled = !current || sending || pending;
     els.addBtn.disabled = busy;
     els.modelsBtn.disabled = busy;
-    els.createBtn.disabled = busy;
+    els.createBtn.disabled = sending;
     els.micBtn.disabled = busy;
-    var label = els.sendBtn.querySelector('span');
-    if (label) label.textContent = sending ? 'Enviando' : 'Enviar';
+    var sendIco = els.sendBtn.querySelector('.ico-send');
+    var stopIco = els.sendBtn.querySelector('.ico-stop');
+    if (sendIco) sendIco.classList.toggle('hidden', pending);
+    if (stopIco) stopIco.classList.toggle('hidden', !pending);
+    els.sendBtn.classList.toggle('stop-mode', pending);
+    els.sendBtn.setAttribute('aria-label', pending ? 'Detener la espera' : 'Enviar mensaje');
+    els.sendBtn.title = pending ? 'Detener la espera' : 'Enviar (Enter)';
     updateTopBadges();
   }
 
   function focusInput() {
-    if (pending || sending) return;
+    if (sending) return;
     try { els.input.focus({ preventScroll: true }); } catch (e) { try { els.input.focus(); } catch (e2) {} }
   }
 
+  function hasBotAfter(comments, afterId) {
+    afterId = Number(afterId) || 0;
+    for (var i = 0; i < (comments || []).length; i++) {
+      var c = comments[i];
+      if (isBot(c.user) && Number(c.id) > afterId) return true;
+    }
+    return false;
+  }
+
   function startWaiting() {
-    pending = true; timedOut = false;
-    waitDeadline = Date.now() + WAIT_LIMIT_MS;
+    pending = true; timedOut = false; pollFailures = 0;
+    waitStartedAt = Date.now();
+    waitDeadline = waitStartedAt + WAIT_LIMIT_MS;
     clearPoll();
     renderChat(); updateComposer();
-    setStatus('Esperando respuesta de la IA… (suele tardar entre 10 y 40 s)', 'info');
-    pollTimer = setTimeout(pollOnce, 1500);
+    setStatus('Pensando… la respuesta llegará en unos segundos.', 'info');
+    pollTimer = setTimeout(pollOnce, 500);
   }
 
   async function pollOnce() {
@@ -1621,32 +2230,43 @@ a { color: #6ea8fe; }
     if (!pending || !current) return;
     var n = current.number;
     try {
-      var res = await Promise.all([
-        gh(repoPath('/issues/' + n)),
-        gh(repoPath('/issues/' + n + '/comments?per_page=100'))
-      ]);
+      var comments = await gh(repoPath('/issues/' + n + '/comments?per_page=100'));
       if (!pending || !current || current.number !== n) return;
-      var issue = res[0], comments = res[1];
-      current.title = issue.title || current.title;
-      current.body = issue.body || '';
-      current.created_at = issue.created_at;
-      current.comments = Array.isArray(comments) ? comments : [];
-      var p = parseMsg(current.body).project;
-      if (p) currentProject = p;
-      if (countBots(current.comments) > baselineBot) { finishWaiting(); return; }
+      if (hasBotAfter(comments, awaitAfterId)) {
+        current.comments = Array.isArray(comments) ? comments : [];
+        try { await refreshCurrent(); } catch (e) {}
+        if (!pending || !current || current.number !== n) return;
+        finishWaiting();
+        return;
+      }
+      pollFailures = 0;
     } catch (e) {
       if (e && e.status === 401) { handleAuthError(); return; }
-      /* error transitorio: seguir intentando */
+      if (e && e.status === 404) {
+        pending = false; timedOut = false; clearPoll();
+        renderChat(); updateComposer();
+        setStatus('La conversación ya no existe en GitHub (puede que se haya eliminado).', 'warn');
+        return;
+      }
+      pollFailures++;
+      if (e && e.status === 403 && /rate limit/i.test(e.ghMessage || '') && !(e.ghMessage || '').match(/secondary rate limit/i)) {
+        pollTimer = setTimeout(pollOnce, 10000);
+        return;
+      }
     }
     if (!pending) return;
     if (Date.now() > waitDeadline) {
       pending = false; timedOut = true;
       renderChat(); updateComposer();
-      setStatus('Sin respuesta tras 5 minutos. Revisa el secreto GEMINI_API_KEY en el repo backend o pulsa ↻.', 'warn');
+      setStatus('Sin respuesta tras 5 minutos. Revisa el secreto GEMINI_API_KEY en el repo backend o pulsa ↻ para comprobar.', 'warn');
       focusInput();
       return;
     }
-    pollTimer = setTimeout(pollOnce, POLL_MS);
+    var elapsed = Date.now() - waitStartedAt;
+    var delay = elapsed < 12000 ? 900 : (elapsed < 45000 ? 1500 : 2500);
+    if (pollFailures > 2) delay = Math.min(8000, delay * pollFailures);
+    if (document.hidden) delay = Math.max(delay, 5000);
+    pollTimer = setTimeout(pollOnce, delay);
   }
 
   function finishWaiting() {
@@ -1658,6 +2278,21 @@ a { color: #6ea8fe; }
       if (e && e.status === 401) handleAuthError();
     });
     focusInput();
+  }
+
+  function stopWaiting() {
+    if (!pending) return;
+    pending = false; timedOut = false;
+    clearPoll();
+    renderChat(); updateComposer();
+    setStatus('Espera detenida. La respuesta puede llegar igualmente; pulsa ↻ para comprobarla.', 'warn');
+    focusInput();
+  }
+
+  function clearInput() {
+    els.input.value = '';
+    autosize();
+    updateComposer();
   }
 
   function clearPendingAttachments() {
@@ -1674,31 +2309,27 @@ a { color: #6ea8fe; }
     if (!cfg) { showSetup({}); return; }
 
     var lower = text.toLowerCase();
-    if (lower === '/descargar' || lower === '/pdf') {
-      els.input.value = ''; autosize(); updateComposer();
-      downloadLast();
-      return;
-    }
-    if (lower === '/modelos') {
-      els.input.value = ''; autosize(); updateComposer();
-      showModelsMenu();
-      return;
-    }
-    if (lower === '/ayuda' || lower === '/help') {
-      els.input.value = ''; autosize(); updateComposer();
-      showHelp();
+    if (lower === '/descargar' || lower === '/pdf') { clearInput(); downloadLast(); return; }
+    if (lower === '/modelos') { clearInput(); showModelsMenu(); return; }
+    if (lower === '/ayuda' || lower === '/help') { clearInput(); showHelp(); return; }
+    if (lower === '/nuevo' || lower === '/nueva') { clearInput(); startNewChat(); setStatus('Nueva conversación.', 'ok'); return; }
+    if (lower === '/copiar') { clearInput(); copyLast(); return; }
+    if (lower === '/eliminar' || lower === '/borrar') {
+      clearInput();
+      if (!current) { setStatus('No hay una conversación abierta que eliminar.', 'warn'); return; }
+      openCurrentMenu(els.convMoreBtn);
       return;
     }
     if (lower.indexOf('/modelo ') === 0) {
       var chosen = text.slice(8).trim();
-      els.input.value = ''; autosize(); updateComposer();
+      clearInput();
       if (!chosen) { setStatus('Uso: /modelo gemini-2.5-flash', 'warn'); return; }
       setModel(chosen);
       return;
     }
     if (lower === '/memoria' || lower.indexOf('/memoria ') === 0) {
       var mem = text.slice(8).trim();
-      els.input.value = ''; autosize(); updateComposer();
+      clearInput();
       saveMemoryCommand(mem);
       return;
     }
@@ -1710,57 +2341,67 @@ a { color: #6ea8fe; }
     }
     var filesToSend = pendingFiles.slice();
     if (!bodyText && filesToSend.length) bodyText = 'Analiza el archivo adjunto.';
+    if (bodyText.length > 60000) {
+      setStatus('El mensaje es demasiado largo (máximo 60 000 caracteres). Acórtalo un poco.', 'err');
+      return;
+    }
 
     sending = true; timedOut = false; setStatus('', 'info');
     updateComposer();
+    var persisted = false;
+    var uploadedPaths = [];
     try {
       if (!current) {
         var titleBase = text || (filesToSend[0] && filesToSend[0].name) || pendingLinks[0] || 'Nueva conversación';
-        var hasFiles = filesToSend.length > 0;
-        var initialBody = hasFiles ? '<!--chatclase:start-->' : bodyText;
+        var uploaded = [];
+        if (filesToSend.length) {
+          var folder = 'p' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+          for (var i = 0; i < filesToSend.length; i++) {
+            setStatus('Subiendo archivo ' + (i + 1) + ' de ' + filesToSend.length + '…', 'info');
+            var up = await uploadOne(filesToSend[i], folder);
+            uploaded.push(up);
+            uploadedPaths.push(up.path);
+          }
+        }
+        var initialBody = bodyText + (uploaded.length ? '\n\n' + uploaded.map(fileMarker).join('\n') : '');
         if (modelChoice && modelChoice !== 'auto') initialBody += '\n' + modelMarker(modelChoice);
         if (composeProject) initialBody += '\n' + projectMarker(composeProject);
+        if (initialBody.length > 64000) throw new Error('El mensaje es demasiado largo para GitHub.');
         var issue = await gh(repoPath('/issues'), {
           method: 'POST',
           body: JSON.stringify({ title: TITLE_PREFIX + titleBase.replace(/\s+/g, ' ').slice(0, 60), body: initialBody })
         });
+        persisted = true;
         current = {
-          number: issue.number, title: issue.title, body: hasFiles ? '' : initialBody,
-          created_at: issue.created_at, comments: [], loading: false
+          number: issue.number, title: issue.title, body: issue.body || initialBody,
+          created_at: issue.created_at, updated_at: issue.updated_at, comments: [], loading: false
         };
         currentProject = composeProject || null;
-        baselineBot = 0;
+        awaitAfterId = 0;
         try { localStorage.setItem(LS_LAST, String(current.number)); } catch (e) {}
-        if (hasFiles) {
-          var uploaded = [];
-          for (var i = 0; i < filesToSend.length; i++) {
-            setStatus('Subiendo archivo ' + (i + 1) + ' de ' + filesToSend.length + '…', 'info');
-            uploaded.push(await uploadOne(filesToSend[i], current.number));
-          }
-          var commentBody = bodyText + (uploaded.length ? '\n\n' + uploaded.map(fileMarker).join('\n') : '');
-          var created = await gh(repoPath('/issues/' + current.number + '/comments'), {
-            method: 'POST', body: JSON.stringify({ body: commentBody })
-          });
-          current.comments.push(created);
-        }
         els.input.value = ''; clearPendingAttachments(); autosize();
         renderChat(); startWaiting();
         loadWorkspace().catch(function () {});
       } else {
         var n = current.number;
-        baselineBot = countBots(current.comments);
         var uploaded2 = [];
         for (var j = 0; j < filesToSend.length; j++) {
           setStatus('Subiendo archivo ' + (j + 1) + ' de ' + filesToSend.length + '…', 'info');
-          uploaded2.push(await uploadOne(filesToSend[j], n));
+          var up2 = await uploadOne(filesToSend[j], n);
+          uploaded2.push(up2);
+          uploadedPaths.push(up2.path);
         }
         var body2 = bodyText;
         if (uploaded2.length) body2 += (body2 ? '\n\n' : '') + uploaded2.map(fileMarker).join('\n');
+        if (body2.length > 64000) throw new Error('El mensaje es demasiado largo para GitHub.');
         var created2 = await gh(repoPath('/issues/' + n + '/comments'), {
           method: 'POST', body: JSON.stringify({ body: body2 })
         });
+        persisted = true;
         if (current && current.number === n) {
+          current.comments = current.comments || [];
           current.comments.push(created2);
+          awaitAfterId = created2.id;
           els.input.value = ''; clearPendingAttachments(); autosize();
           renderChat(); startWaiting();
         }
@@ -1768,6 +2409,11 @@ a { color: #6ea8fe; }
       }
     } catch (e) {
       if (e && e.status === 401) { handleAuthError(); return; }
+      if (!persisted && uploadedPaths.length) {
+        for (var k = 0; k < uploadedPaths.length; k++) {
+          try { await deleteRepoFile(uploadedPaths[k]); } catch (e2) {}
+        }
+      }
       setStatus('No se pudo enviar: ' + friendly(e), 'err');
       if (current) renderChat();
     } finally {
@@ -1780,7 +2426,7 @@ a { color: #6ea8fe; }
   async function openIssue(number) {
     if (sending) return;
     clearPoll();
-    pending = false; timedOut = false;
+    pending = false; timedOut = false; pollFailures = 0;
     current = { number: number, title: '', body: '', created_at: null, comments: [], loading: true };
     currentProject = null;
     try { localStorage.setItem(LS_LAST, String(number)); } catch (e) {}
@@ -1851,9 +2497,22 @@ a { color: #6ea8fe; }
     els.refreshBtn.disabled = true;
     try {
       await refreshCurrent();
-      if (pending && countBots(current.comments) > baselineBot) { finishWaiting(); return; }
+      if (pending) {
+        if (hasBotAfter(current.comments, awaitAfterId)) { finishWaiting(); return; }
+        if (Date.now() > waitDeadline) {
+          pending = false; timedOut = true;
+          clearPoll(); renderChat(); updateComposer();
+          setStatus('Sin respuesta tras 5 minutos. Revisa el secreto GEMINI_API_KEY en el repo backend o pulsa ↻ para comprobar.', 'warn');
+          return;
+        }
+        renderChat(); updateComposer();
+        setStatus('Aún pensando… la respuesta llegará en unos segundos.', 'info');
+        if (!pollTimer) pollTimer = setTimeout(pollOnce, 400);
+        return;
+      }
+      timedOut = false;
       renderChat(); updateComposer();
-      if (!pending) setStatus('Conversación actualizada.', 'ok');
+      setStatus('Conversación actualizada.', 'ok');
       loadWorkspace().catch(function () {});
     } catch (e) {
       if (e && e.status === 401) { handleAuthError(); return; }
@@ -2094,21 +2753,24 @@ a { color: #6ea8fe; }
     setStatus('PDF creado y descargado: ' + name, 'ok');
   }
 
+  function createPdfFromText(title, text) {
+    if (!text) { setStatus('No hay texto para crear el PDF.', 'warn'); return; }
+    try {
+      var blob = buildPdf(title || 'Chat de clase', text);
+      var name = pdfName(title || 'Chat de clase');
+      lastDoc = { blob: blob, name: name };
+      downloadBlob(blob, name);
+      setStatus('PDF creado: ' + name + '. Usa /descargar para descargarlo otra vez.', 'ok');
+    } catch (e) {
+      setStatus('No se pudo crear el PDF: ' + (e.message || e), 'err');
+    }
+  }
+
   async function copyLast() {
     var text = lastAssistantText();
     if (!text) { setStatus('No hay respuesta que copiar.', 'warn'); return; }
-    try {
-      await navigator.clipboard.writeText(text);
-      setStatus('Respuesta copiada al portapapeles.', 'ok');
-    } catch (e) {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); setStatus('Respuesta copiada.', 'ok'); }
-      catch (e2) { setStatus('No se pudo copiar en este navegador.', 'err'); }
-      ta.remove();
-    }
+    var ok = await copyToClipboard(text);
+    setStatus(ok ? 'Respuesta copiada al portapapeles.' : 'No se pudo copiar en este navegador.', ok ? 'ok' : 'err');
   }
 
   function downloadMarkdown() {
@@ -2348,7 +3010,7 @@ a { color: #6ea8fe; }
       }
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'menu-item';
+      b.className = 'menu-item' + (it.danger ? ' danger' : '');
       b.setAttribute('role', 'menuitem');
       var ico = document.createElement('span');
       ico.className = 'mi-ico';
@@ -2470,13 +3132,18 @@ a { color: #6ea8fe; }
     [
       ['/descargar', 'descarga el último PDF generado (o convierte en PDF la última respuesta).'],
       ['/pdf', 'igual que /descargar.'],
+      ['/copiar', 'copia la última respuesta de la IA al portapapeles.'],
+      ['/nuevo', 'empieza una conversación nueva.'],
+      ['/eliminar', 'abre el menú para eliminar la conversación actual (también en ⋯).'],
       ['/modelos', 'abre la lista de modelos disponibles.'],
       ['/modelo <id>', 'cambia el modelo de esta conversación, por ejemplo /modelo gemini-2.5-flash.'],
       ['/memoria <texto>', 'guarda texto en la memoria del proyecto activo. Sin texto, abre el editor.'],
       ['+ Añadir', 'adjunta una imagen, un PDF, un archivo de texto o un enlace web/YouTube.'],
       ['Crear', 'genera un PDF o un Markdown de la respuesta o de la conversación.'],
+      ['Copiar / PDF', 'debajo de cada respuesta de la IA: cópiala o conviértela en PDF. Los bloques de código también tienen su botón Copiar.'],
       ['Micrófono', 'dicta en español; el texto se añade al cuadro de mensaje.'],
-      ['★ / ⋯', 'fija, renombra o mueve una conversación a un proyecto.']
+      ['🔍 Buscar', 'filtra tus conversaciones por título o proyecto desde la barra lateral.'],
+      ['★ / ⋯', 'fija, renombra, mueve a un proyecto o elimina una conversación desde su menú ⋯.']
     ].forEach(function (row) {
       var li = document.createElement('li');
       var code = document.createElement('code');
@@ -2643,6 +3310,27 @@ a { color: #6ea8fe; }
     els.overlay.addEventListener('click', closeSidebar);
     els.newChatBtn.addEventListener('click', startNewChat);
     els.newProjectBtn.addEventListener('click', newProject);
+    els.searchInput.addEventListener('input', function () {
+      searchQuery = els.searchInput.value || '';
+      renderSidebar();
+    });
+    els.searchInput.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        searchQuery = '';
+        els.searchInput.value = '';
+        renderSidebar();
+      }
+    });
+    els.searchClear.addEventListener('click', function () {
+      searchQuery = '';
+      els.searchInput.value = '';
+      renderSidebar();
+      try { els.searchInput.focus(); } catch (e) {}
+    });
+    els.convMoreBtn.addEventListener('click', function () { openCurrentMenu(els.convMoreBtn); });
+    els.scrollDownBtn.addEventListener('click', function () { scrollToBottom(true); });
+    els.chatScroll.addEventListener('scroll', updateScrollDown, { passive: true });
     els.filterClear.addEventListener('click', function () {
       projectFilter = null; composeProject = null;
       renderSidebar(); renderChat(); updateComposer();
@@ -2656,7 +3344,10 @@ a { color: #6ea8fe; }
         sendMessage();
       }
     });
-    els.sendBtn.addEventListener('click', sendMessage);
+    els.sendBtn.addEventListener('click', function () {
+      if (pending) { stopWaiting(); return; }
+      sendMessage();
+    });
     els.addBtn.addEventListener('click', function () { showAddMenu(); });
     els.modelsBtn.addEventListener('click', function () { showModelsMenu(els.modelsBtn); });
     els.createBtn.addEventListener('click', showCreateMenu);
@@ -2680,8 +3371,10 @@ a { color: #6ea8fe; }
         if (!els.popMenu.classList.contains('hidden')) { hideMenu(); return; }
       }
     });
-    window.addEventListener('resize', hideMenu);
-    window.addEventListener('online', function () { if (pending && !pollTimer) pollOnce(); });
+    window.addEventListener('resize', function () { hideMenu(); updateScrollDown(); });
+    window.addEventListener('online', function () {
+      if (pending && !pollTimer) pollTimer = setTimeout(pollOnce, 400);
+    });
   }
 
   async function boot() {
