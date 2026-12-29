@@ -673,6 +673,60 @@ body { background: var(--bg); }
 }
 .scroll-down:hover { background: #3a3a3a; }
 
+/* Zona de comandos (esquina inferior derecha) */
+.cmds-widget {
+  --cmds-bottom: 16px;
+  position: fixed; right: 16px; bottom: var(--cmds-bottom); z-index: 15;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+  max-width: calc(100vw - 24px); pointer-events: none;
+}
+.cmds-widget > * { pointer-events: auto; }
+.cmds-toggle {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 13px; border-radius: 999px;
+  border: 1px solid #4a4a4a; background: #2f2f2f; color: #ececec;
+  font-size: 12.5px; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0,0,0,.4); cursor: pointer;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.cmds-toggle:hover { background: #3a3a3a; border-color: #5c5c5c; color: #fff; }
+.cmds-toggle svg { flex: none; }
+.cmds-toggle .cmds-caret { font-size: 10px; color: #b4b4b4; transition: transform .15s; }
+.cmds-toggle.open { background: #ececec; color: #111; border-color: #ececec; }
+.cmds-toggle.open .cmds-caret { transform: rotate(180deg); color: #333; }
+.cmds-panel {
+  width: 304px; max-width: calc(100vw - 24px); max-height: min(72vh, 660px);
+  display: flex; flex-direction: column;
+  background: #171717; border: 1px solid #3f3f3f; border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.65); overflow: hidden;
+  color: #ececec;
+}
+.cmds-head { display: flex; align-items: center; gap: 4px; padding: 9px 8px 8px 13px; border-bottom: 1px solid #2c2c2c; flex: none; }
+.cmds-head-title { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; letter-spacing: .01em; }
+.cmds-head-btn { border: 0; background: transparent; color: #b4b4b4; font-size: 11.5px; padding: 4px 7px; border-radius: 7px; cursor: pointer; }
+.cmds-head-btn:hover { background: #2f2f2f; color: #fff; }
+.cmds-close { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; line-height: 1; padding: 0; }
+.cmds-list { overflow-y: auto; padding: 3px 7px 6px; overscroll-behavior: contain; }
+.cmds-group { padding: 7px 8px 2px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #7f7f7f; }
+.cmds-row {
+  width: 100%; display: block; text-align: left; border: 1px solid transparent; background: transparent;
+  color: #ececec; padding: 5px 8px; border-radius: 9px; cursor: pointer;
+  transition: background .1s, border-color .1s;
+}
+.cmds-row:hover, .cmds-row:focus-visible { background: #252525; border-color: #363636; outline: none; }
+.cmds-cmdline { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.cmds-cmdline code { font: 600 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #f3f3f3; background: #2c2c2c; border: 1px solid #3d3d3d; border-radius: 6px; padding: 0 5px; }
+.cmds-cmdline code .arg { color: #9a9a9a; font-weight: 500; }
+.cmds-alias { font: 500 10px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #8f8f8f; }
+.cmds-desc { display: block; margin-top: 2px; font-size: 11px; line-height: 1.3; color: #a3a3a3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmds-foot { flex: none; padding: 7px 12px 8px; border-top: 1px solid #2c2c2c; font-size: 10.5px; line-height: 1.4; color: #8a8a8a; }
+@media (max-width: 1320px) { .cmds-widget { --cmds-bottom: 128px; } }
+@media (max-width: 880px) {
+  .cmds-widget { right: 10px; --cmds-bottom: 132px; }
+  .cmds-panel { width: min(304px, calc(100vw - 20px)); max-height: 44vh; }
+  .cmds-toggle { padding: 8px 12px; }
+}
+
 /* Menús y modales */
 .pop-menu { background: #2f2f2f; border-color: #444; border-radius: 12px; box-shadow: 0 18px 50px rgba(0,0,0,.6); }
 .menu-item { font-size: 13px; padding: 9px 10px; }
@@ -864,6 +918,23 @@ body { background: var(--bg); }
       </div>
       <div id="status" class="status" role="status" aria-live="polite"></div>
     </div>
+
+    <div id="cmdsWidget" class="cmds-widget">
+      <section id="cmdsPanel" class="cmds-panel hidden" aria-label="Todos los comandos">
+        <div class="cmds-head">
+          <span class="cmds-head-title">Comandos</span>
+          <button id="cmdsHelpBtn" class="cmds-head-btn" type="button" title="Abrir la ayuda completa">Ayuda</button>
+          <button id="cmdsCloseBtn" class="cmds-head-btn cmds-close" type="button" aria-label="Ocultar comandos" title="Ocultar">✕</button>
+        </div>
+        <div id="cmdsList" class="cmds-list"></div>
+        <div class="cmds-foot">Pulsa un comando para ponerlo en el cuadro de texto; luego pulsa Enter.</div>
+      </section>
+      <button id="cmdsToggle" class="cmds-toggle" type="button" aria-controls="cmdsPanel" aria-expanded="false" title="Mostrar u ocultar todos los comandos">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>
+        <span>Comandos</span>
+        <span class="cmds-caret" aria-hidden="true">▾</span>
+      </button>
+    </div>
   </main>
 </div>
 
@@ -892,6 +963,7 @@ body { background: var(--bg); }
   var LS_LAST = 'chatClase.lastIssue';
   var LS_PINS = 'chatClase.pins.v1';
   var LS_MODEL = 'chatClase.model.v1';
+  var LS_CMDS = 'chatClase.cmds.v1';
   var TITLE_PREFIX = 'Chat: ';
   var PROJ_PREFIX = 'Proyecto: ';
   var WAIT_LIMIT_MS = 300000;
@@ -904,6 +976,17 @@ body { background: var(--bg); }
     { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash' },
     { id: 'gemini-2.5-flash-lite', label: 'Gemini 2.5 Flash Lite' },
     { id: 'gemini-2.0-flash', label: 'Gemini 2.0 Flash' }
+  ];
+
+  var COMMANDS = [
+    { group: 'Chat', cmd: '/ayuda', alias: '/help', desc: 'Muestra la ayuda completa.' },
+    { group: 'Chat', cmd: '/nuevo', alias: '/nueva', desc: 'Empieza una conversación nueva.' },
+    { group: 'Chat', cmd: '/eliminar', alias: '/borrar', desc: 'Elimina la conversación actual.', help: 'Abre el menú para eliminar la conversación actual (también en ⋯).' },
+    { group: 'Respuestas', cmd: '/copiar', desc: 'Copia la última respuesta de la IA.' },
+    { group: 'Respuestas', cmd: '/descargar', alias: '/pdf', desc: 'Descarga el último PDF.', help: 'Descarga el último PDF generado (o convierte en PDF la última respuesta).' },
+    { group: 'Modelos', cmd: '/modelos', desc: 'Abre la lista de modelos.' },
+    { group: 'Modelos', cmd: '/modelo', arg: ' <id>', insert: '/modelo ', desc: 'Cambia el modelo actual.', help: 'Cambia el modelo de esta conversación, por ejemplo /modelo gemini-2.5-flash.' },
+    { group: 'Proyectos', cmd: '/memoria', arg: ' <texto>', insert: '/memoria ', desc: 'Guarda memoria en el proyecto activo.', help: 'Guarda texto en la memoria del proyecto activo. Sin texto, abre el editor.' }
   ];
 
   function $(id) { return document.getElementById(id); }
@@ -923,6 +1006,8 @@ body { background: var(--bg); }
     chatScroll: $('chatScroll'), chatInner: $('chatInner'),
     attachBar: $('attachBar'), input: $('input'), addBtn: $('addBtn'), modelsBtn: $('modelsBtn'),
     createBtn: $('createBtn'), micBtn: $('micBtn'), sendBtn: $('sendBtn'), status: $('status'),
+    cmdsWidget: $('cmdsWidget'), cmdsPanel: $('cmdsPanel'), cmdsToggle: $('cmdsToggle'),
+    cmdsList: $('cmdsList'), cmdsHelpBtn: $('cmdsHelpBtn'), cmdsCloseBtn: $('cmdsCloseBtn'),
     fileInput: $('fileInput'), popMenu: $('popMenu'),
     modal: $('modal'), modalTitle: $('modalTitle'), modalClose: $('modalClose'),
     modalBody: $('modalBody'), modalActions: $('modalActions')
@@ -955,6 +1040,7 @@ body { background: var(--bg); }
   var listening = false;
   var recognition = null;
   var modalOnClose = null;
+  var cmdsOpen = false;
 
   /* ---------------- Config ---------------- */
   function loadCfg() {
@@ -3122,6 +3208,92 @@ body { background: var(--bg); }
     }
   }
 
+  function cmdLabel(c) {
+    return c.cmd + (c.arg || '');
+  }
+
+  function renderCommandsPanel() {
+    if (!els.cmdsList) return;
+    els.cmdsList.textContent = '';
+    var lastGroup = '';
+    COMMANDS.forEach(function (c) {
+      if (c.group !== lastGroup) {
+        var gh = document.createElement('div');
+        gh.className = 'cmds-group';
+        gh.textContent = c.group;
+        els.cmdsList.appendChild(gh);
+        lastGroup = c.group;
+      }
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cmds-row';
+      b.title = cmdLabel(c) + ' — ' + (c.help || c.desc);
+      var line = document.createElement('span');
+      line.className = 'cmds-cmdline';
+      var code = document.createElement('code');
+      code.textContent = c.cmd;
+      if (c.arg) {
+        var arg = document.createElement('span');
+        arg.className = 'arg';
+        arg.textContent = c.arg;
+        code.appendChild(arg);
+      }
+      line.appendChild(code);
+      if (c.alias) {
+        var al = document.createElement('span');
+        al.className = 'cmds-alias';
+        al.textContent = 'o ' + c.alias;
+        line.appendChild(al);
+      }
+      var desc = document.createElement('span');
+      desc.className = 'cmds-desc';
+      desc.textContent = c.desc;
+      b.appendChild(line);
+      b.appendChild(desc);
+      b.addEventListener('click', function () { insertCommand(c); });
+      els.cmdsList.appendChild(b);
+    });
+  }
+
+  function setCmdsOpen(open, persist) {
+    cmdsOpen = !!open;
+    if (!els.cmdsPanel || !els.cmdsToggle) return;
+    els.cmdsPanel.classList.toggle('hidden', !cmdsOpen);
+    els.cmdsToggle.classList.toggle('open', cmdsOpen);
+    els.cmdsToggle.setAttribute('aria-expanded', cmdsOpen ? 'true' : 'false');
+    if (cmdsOpen && els.cmdsList) els.cmdsList.scrollTop = 0;
+    if (persist) {
+      try { localStorage.setItem(LS_CMDS, cmdsOpen ? '1' : '0'); } catch (e) {}
+    }
+  }
+
+  function insertCommand(c) {
+    if (sending) {
+      setStatus('Espera a que termine el envío para usar un comando.', 'warn');
+      return;
+    }
+    els.input.value = c.insert || c.cmd;
+    autosize();
+    updateComposer();
+    var pos = els.input.value.length;
+    try {
+      els.input.focus();
+      if (els.input.setSelectionRange) els.input.setSelectionRange(pos, pos);
+    } catch (e) {}
+    setStatus('Comando ' + cmdLabel(c) + ' listo. Pulsa Enter para ejecutarlo.', 'info');
+    if (window.innerWidth <= 880) setCmdsOpen(false, false);
+  }
+
+  function initCommandsPanel() {
+    renderCommandsPanel();
+    if (!els.cmdsToggle) return;
+    var saved = null;
+    try { saved = localStorage.getItem(LS_CMDS); } catch (e) {}
+    var open = saved !== null ? saved === '1' : window.innerWidth >= 1180;
+    if (window.innerWidth <= 880) open = false;
+    setCmdsOpen(open, false);
+  }
+
   function showHelp() {
     var wrap = document.createElement('div');
     var ul = document.createElement('ul');
@@ -3129,22 +3301,18 @@ body { background: var(--bg); }
     ul.style.paddingLeft = '20px';
     ul.style.lineHeight = '1.6';
     ul.style.fontSize = '13.5px';
-    [
-      ['/descargar', 'descarga el último PDF generado (o convierte en PDF la última respuesta).'],
-      ['/pdf', 'igual que /descargar.'],
-      ['/copiar', 'copia la última respuesta de la IA al portapapeles.'],
-      ['/nuevo', 'empieza una conversación nueva.'],
-      ['/eliminar', 'abre el menú para eliminar la conversación actual (también en ⋯).'],
-      ['/modelos', 'abre la lista de modelos disponibles.'],
-      ['/modelo <id>', 'cambia el modelo de esta conversación, por ejemplo /modelo gemini-2.5-flash.'],
-      ['/memoria <texto>', 'guarda texto en la memoria del proyecto activo. Sin texto, abre el editor.'],
+    var rows = COMMANDS.map(function (c) {
+      return [cmdLabel(c), c.help || c.desc];
+    });
+    rows = rows.concat([
       ['+ Añadir', 'adjunta una imagen, un PDF, un archivo de texto o un enlace web/YouTube.'],
       ['Crear', 'genera un PDF o un Markdown de la respuesta o de la conversación.'],
       ['Copiar / PDF', 'debajo de cada respuesta de la IA: cópiala o conviértela en PDF. Los bloques de código también tienen su botón Copiar.'],
       ['Micrófono', 'dicta en español; el texto se añade al cuadro de mensaje.'],
       ['🔍 Buscar', 'filtra tus conversaciones por título o proyecto desde la barra lateral.'],
       ['★ / ⋯', 'fija, renombra, mueve a un proyecto o elimina una conversación desde su menú ⋯.']
-    ].forEach(function (row) {
+    ]);
+    rows.forEach(function (row) {
       var li = document.createElement('li');
       var code = document.createElement('code');
       code.textContent = row[0];
@@ -3157,7 +3325,7 @@ body { background: var(--bg); }
     note.style.fontSize = '12.5px';
     note.style.color = 'var(--muted)';
     note.style.margin = '8px 0 2px';
-    note.textContent = 'Los archivos se guardan en la carpeta privada media/ del repositorio backend. Los PDF que generas con Crear se descargan directamente a tu Chromebook y no se suben a ningún sitio.';
+    note.textContent = 'También tienes la lista de comandos en la esquina inferior derecha: pulsa uno para ponerlo en el cuadro de texto y pulsa Enter. Los archivos se guardan en la carpeta privada media/ del repositorio backend. Los PDF que generas con Crear se descargan directamente a tu Chromebook y no se suben a ningún sitio.';
     wrap.appendChild(note);
     openModal({
       title: 'Comandos y ayuda',
@@ -3330,6 +3498,12 @@ body { background: var(--bg); }
     });
     els.convMoreBtn.addEventListener('click', function () { openCurrentMenu(els.convMoreBtn); });
     els.scrollDownBtn.addEventListener('click', function () { scrollToBottom(true); });
+    els.cmdsToggle.addEventListener('click', function () { setCmdsOpen(!cmdsOpen, true); });
+    els.cmdsCloseBtn.addEventListener('click', function () {
+      setCmdsOpen(false, true);
+      try { els.cmdsToggle.focus(); } catch (e) {}
+    });
+    els.cmdsHelpBtn.addEventListener('click', showHelp);
     els.chatScroll.addEventListener('scroll', updateScrollDown, { passive: true });
     els.filterClear.addEventListener('click', function () {
       projectFilter = null; composeProject = null;
@@ -3369,6 +3543,7 @@ body { background: var(--bg); }
       if (ev.key === 'Escape') {
         if (!els.modal.classList.contains('hidden')) { closeModal(); return; }
         if (!els.popMenu.classList.contains('hidden')) { hideMenu(); return; }
+        if (cmdsOpen && els.cmdsWidget.contains(document.activeElement)) { setCmdsOpen(false, true); return; }
       }
     });
     window.addEventListener('resize', function () { hideMenu(); updateScrollDown(); });
@@ -3381,6 +3556,7 @@ body { background: var(--bg); }
     loadPins();
     loadModel();
     bind();
+    initCommandsPanel();
     renderAttachBar();
     updateTopBadges();
     var stored = loadCfg();
