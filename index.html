@@ -984,6 +984,7 @@ body { background: var(--bg); }
     { group: 'Chat', cmd: '/eliminar', alias: '/borrar', desc: 'Elimina la conversación actual.', help: 'Abre el menú para eliminar la conversación actual (también en ⋯).' },
     { group: 'Respuestas', cmd: '/copiar', desc: 'Copia la última respuesta de la IA.' },
     { group: 'Respuestas', cmd: '/descargar', alias: '/pdf', desc: 'Descarga el último PDF.', help: 'Descarga el último PDF generado (o convierte en PDF la última respuesta).' },
+    { group: 'Imágenes', cmd: '/imagen', arg: ' <descripción>', insert: '/imagen ', alias: '/img', desc: 'Genera una imagen con IA.', help: 'Genera una imagen a partir de una descripción. Ejemplo: /imagen un castillo al atardecer.' },
     { group: 'Modelos', cmd: '/modelos', desc: 'Abre la lista de modelos.' },
     { group: 'Modelos', cmd: '/modelo', arg: ' <id>', insert: '/modelo ', desc: 'Cambia el modelo actual.', help: 'Cambia el modelo de esta conversación, por ejemplo /modelo gemini-2.5-flash.' },
     { group: 'Proyectos', cmd: '/memoria', arg: ' <texto>', insert: '/memoria ', desc: 'Guarda memoria en el proyecto activo.', help: 'Guarda texto en la memoria del proyecto activo. Sin texto, abre el editor.' }
@@ -1020,6 +1021,7 @@ body { background: var(--bg); }
   var current = null;
   var pending = false;
   var sending = false;
+  var generatingImage = false;
   var awaitAfterId = 0;
   var pollTimer = 0;
   var waitDeadline = 0;
@@ -1935,7 +1937,7 @@ body { background: var(--bg); }
       var wrap = document.createElement('div'); wrap.className = 'bubble-wrap';
       var meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = 'Gemini · pensando';
       var bubble = document.createElement('div'); bubble.className = 'bubble';
-      bubble.innerHTML = '<div class="typing"><span class="dots"><i></i><i></i><i></i></span><span>Pensando…</span></div>';
+      bubble.innerHTML = '<div class="typing"><span class="dots"><i></i><i></i><i></i></span><span>' + (generatingImage ? 'Generando imagen…' : 'Pensando…') + '</span></div>';
       wrap.appendChild(meta); wrap.appendChild(bubble);
       row.appendChild(av); row.appendChild(wrap);
       inner.appendChild(row);
@@ -2307,7 +2309,7 @@ body { background: var(--bg); }
     waitDeadline = waitStartedAt + WAIT_LIMIT_MS;
     clearPoll();
     renderChat(); updateComposer();
-    setStatus('Pensando… la respuesta llegará en unos segundos.', 'info');
+    setStatus(generatingImage ? 'Generando imagen… puede tardar unos segundos.' : 'Pensando… la respuesta llegará en unos segundos.', 'info');
     pollTimer = setTimeout(pollOnce, 500);
   }
 
@@ -2356,7 +2358,7 @@ body { background: var(--bg); }
   }
 
   function finishWaiting() {
-    pending = false; timedOut = false;
+    pending = false; timedOut = false; generatingImage = false;
     clearPoll();
     renderChat(); updateComposer();
     setStatus('', 'info');
@@ -2368,7 +2370,7 @@ body { background: var(--bg); }
 
   function stopWaiting() {
     if (!pending) return;
-    pending = false; timedOut = false;
+    pending = false; timedOut = false; generatingImage = false;
     clearPoll();
     renderChat(); updateComposer();
     setStatus('Espera detenida. La respuesta puede llegar igualmente; pulsa ↻ para comprobarla.', 'warn');
@@ -2400,6 +2402,11 @@ body { background: var(--bg); }
     if (lower === '/ayuda' || lower === '/help') { clearInput(); showHelp(); return; }
     if (lower === '/nuevo' || lower === '/nueva') { clearInput(); startNewChat(); setStatus('Nueva conversación.', 'ok'); return; }
     if (lower === '/copiar') { clearInput(); copyLast(); return; }
+    if (lower === '/imagen' || lower === '/img') {
+      clearInput();
+      setStatus('Uso: /imagen <descripción de la imagen>. Ejemplo: /imagen un castillo al atardecer', 'warn');
+      return;
+    }
     if (lower === '/eliminar' || lower === '/borrar') {
       clearInput();
       if (!current) { setStatus('No hay una conversación abierta que eliminar.', 'warn'); return; }
@@ -2432,6 +2439,7 @@ body { background: var(--bg); }
       return;
     }
 
+    generatingImage = /^\/(?:imagen|img)(?:\s|$)/i.test(bodyText);
     sending = true; timedOut = false; setStatus('', 'info');
     updateComposer();
     var persisted = false;
@@ -2504,6 +2512,7 @@ body { background: var(--bg); }
       if (current) renderChat();
     } finally {
       sending = false;
+      if (!pending) generatingImage = false;
       updateComposer();
       focusInput();
     }
@@ -2512,7 +2521,7 @@ body { background: var(--bg); }
   async function openIssue(number) {
     if (sending) return;
     clearPoll();
-    pending = false; timedOut = false; pollFailures = 0;
+    pending = false; timedOut = false; generatingImage = false; pollFailures = 0;
     current = { number: number, title: '', body: '', created_at: null, comments: [], loading: true };
     currentProject = null;
     try { localStorage.setItem(LS_LAST, String(number)); } catch (e) {}
@@ -2535,7 +2544,7 @@ body { background: var(--bg); }
   function startNewChat() {
     if (sending) return;
     clearPoll();
-    pending = false; timedOut = false; current = null; currentProject = null;
+    pending = false; timedOut = false; generatingImage = false; current = null; currentProject = null;
     modelChoice = 'auto';
     saveModel();
     try { localStorage.removeItem(LS_LAST); } catch (e) {}
